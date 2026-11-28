@@ -6,12 +6,12 @@ int const COLS3 = 3;
 int const COLS4 = 4;
 
 void write3colMatrix(int matrix[][COLS3], int rows) {
-    for (int i = 0; i < rows; i++) {
-        for (int j = 0; j < COLS3; j++) {
-            std::cout << matrix[i][j] << " ";
-        }
-        std::cout << std::endl;
-    }
+	for (int i = 0; i < rows; i++) {
+		for (int j = 0; j < COLS3; j++) {
+			std::cout << matrix[i][j] << " ";
+		}
+		std::cout << std::endl;
+	}
 }
 
 void read3colMatrix(int matrix[][COLS3], int rows) {
@@ -48,7 +48,7 @@ void printSumOfRowsIn3colMatrix(int matrix[][COLS3], int rows) {
 bool findElementIn3colMatrix(int matrix[][COLS3], int rows) {
 	for (int i = 0; i < rows; i++) {
 		for (int j = 0; j < COLS3; j++) {
-			if (matrix[i][j] == i * j ) {
+			if (matrix[i][j] == i * j) {
 				return true;
 			}
 		}
@@ -188,11 +188,24 @@ void printMaxMatrix(int matrix[][MAX_SIZE], int rows, int cols) {
 	}
 }
 
-int main() {
+const int N11 = 30;
+bool hasRepeatingDigits(int num);
+void collect(const int matrix[][N11], size_t rows, size_t cols);
+
+int main_week7() {
 
 	//int matrix[2][COLS3] = { {1, 2, 3}, {4, 5, 6} };
 	//print3Matrix(matrix, 2);
-	
+
+	// ---------- MAX_SIZE MATRIX -----------------------------------------------------
+	//int size;
+	//cout << "Enter the size of the square matrix: ";
+	//cin >> size;
+	//int max_matrix[MAX_SIZE][MAX_SIZE];
+	//readMaxMatrix(max_matrix, size, size);
+
+	//printMaxMatrix(max_matrix, size, size);
+
 	// -------------------------------------------------------------------------------
 	// Задача 1 - Да се напише функция, която приема матрица и връща стойността на най-малкия й елемент.
 	//int matrix1[3][COLS3];
@@ -241,7 +254,7 @@ int main() {
 	//int matrix5[3][COLS3];
 	//cout << "Enter elements for a 3x3 matrix:\n";
 	//read3colMatrix(matrix5, 3);
-	//writet3colMatrix(matrix5, 3);
+	//write3colMatrix(matrix5, 3);
 
 	//printMainAndSecondaryDiagonals(matrix5, 3);
 
@@ -252,7 +265,7 @@ int main() {
 	//int matrix6[3][COLS3];
 	//cout << "Enter elements for a 3x3 matrix:\n";
 	//read3colMatrix(matrix6, 3);
-	//writet3colMatrix(matrix6, 3);
+	//write3colMatrix(matrix6, 3);
 
 	//if (is3colMatrixSymmetric(matrix6, 3)) {
 	//	cout << "true - the matrix is symmetric\n";
@@ -266,7 +279,7 @@ int main() {
 	//int matrix7[3][COLS3];
 	//cout << "Enter elements for a 3x3 matrix:\n";
 	//read3colMatrix(matrix7, 3);
-	//writet3colMatrix(matrix7, 3);
+	//write3colMatrix(matrix7, 3);
 
 	//if (is3colMatrixTriangular(matrix7, 3)) {
 	//	cout << "true - the matrix is triangular\n";
@@ -282,7 +295,7 @@ int main() {
 	//int matrix8[3][COLS3];
 	//cout << "Enter elements for a 3x3 matrix:\n";
 	//read3colMatrix(matrix8, 3);
-	//writet3colMatrix(matrix8, 3);
+	//write3colMatrix(matrix8, 3);
 
 	//cout << "The product of elements outside the secondary diagonal is: "
 	//	 << productOfElementsOutside2ndDiagonal(matrix8, 3, 3) << "\n";
@@ -294,7 +307,7 @@ int main() {
 	//int matrix9[3][COLS3];
 	//cout << "Enter elements for a 3x3 matrix:\n";
 	//read3colMatrix(matrix9, 3);
-	//writet3colMatrix(matrix9, 3);
+	//write3colMatrix(matrix9, 3);
 
 	//if (isPrimeInUpperTriangle(matrix9, 3)) {
 	//	cout << "true - there is a prime number in the upper triangle\n";
@@ -306,10 +319,11 @@ int main() {
 	// --------------------------------------------------------------------------------
 	// Задача 10 - Една квадратна матрица от числа се нарича магически квадрат, когато всички суми, 
 	// получени поотделно от сбора на елементите по всеки ред / всеки стълб / всеки от двата диагонала са равни.
-	//int matrix10[3][COLS3];
-	//cout << "Enter elements for a 3x3 matrix:\n";
-	//read3colMatrix(matrix10, 3);
-	//writet3colMatrix(matrix10, 3);
+	//int matrix10[3][COLS3] = {
+	//	{8, 1, 6},
+	//	{3, 5, 7},
+	//	{4, 9, 2}};
+	//write3colMatrix(matrix10, 3);
 
 	//if (isMagicSquare(matrix10, 3)) {
 	//	cout << "true - the matrix is a magic square\n";
@@ -319,27 +333,85 @@ int main() {
 	//}
 
 	// --------------------------------------------------------------------------------
-	//int matrix10[3][COLS3] = { 
-	//	{ 8, 1, 6 },
-	//	{ 3, 5, 7 },
-	//	{ 4, 9, 2 } };
-	//int matrix11[4][COLS3] = { 
-	//	{ 1, 2, 3 },
-	//	{ 4, 5, 6 },
-	//	{ 7, 8, 9 },
-	//	{ 1, 4, 7 } };
-	//cout << "Matrix10(3x3): \n";
-	//write3colMatrix(matrix10, 3);
-	//cout << "Matrix11(4x3): \n";
-	//write3colMatrix(matrix11, 4);
+	// Задача 11 - Дадена е квадратна матрица от цели числа с размери N x N (1 <= N <= 30). 
+	// Да се реализира функция collect(const int matrix[][], size_t rows, size_t cols), 
+	// която извежда всички числа в матрицата, в десетичния запис на които има повтарящи се цифри. 
+	// Извеждането на елементите трябва да става спрямо техния ред при обхождането на матрицата 
+	// по диагоналите, успоредни на главния диагонал, започвайки от долния ляв ъгъл, съгласно дадената схема.
+	int size = 5;
 
-	// --------------------------------------------------------------------------------
-	int size;
-	cout << "Enter the size of the square matrix: ";
-	cin >> size;
-	int max_matrix[MAX_SIZE][MAX_SIZE];
-	readMaxMatrix(max_matrix, size, size);
+	int matrix11[][N11] = {
+		{ 55, 9, 2, 101, 88 },
+		{ 3, 88, 14, 8, 2 },
+		{ 525, 37, 56, 15, 225 },
+		{ 42, 636, 67, 23, 7 },
+		{ 21, 11, 9, 717, 89 } };
 
-	printMaxMatrix(max_matrix, size, size);
+	//int max_matrix[MAX_SIZE][MAX_SIZE];
+	//readMaxMatrix(max_matrix, size, size);	
+	//printMaxMatrix(max_matrix, size, size);	
+
+	collect(matrix11, size, size);
+
+	return 1;
+}
+
+void collect_0(const int matrix[][N11], size_t rows, size_t cols) {
+	for (int i = rows - 1; i >= 0; i--) {
+		for (int j = 0; j < cols - i; j++) {
+			std::cout << matrix[i + j][j] << " ";
+		}
+		std::cout << "\n";
+	}
+
+	for (int j = 1; j < cols; j++) {
+		for (int i = 0; i < rows - j; i++) {
+			std::cout << matrix[i][i + j] << " ";
+		}
+		std::cout << "\n";
+	}
+}
+
+
+bool hasRepeatingDigits(int num) {
+	long long n = num;
+	if (n < 0) {
+		n = -n;
+	}
+
+	bool seen[10] = { false };
+	do {
+		int digit = n % 10;
+		if (seen[digit]) {
+			return true;
+		}
+		seen[digit] = true;
+		n /= 10;
+	} while (n > 0);
+
+	return false;
+}
+
+void collect(const int matrix[][N11], size_t rows, size_t cols) {
+
+	for (int i = rows - 1; i >= 0; i--) {
+		for (int j = 0; j < cols - i; j++) {
+			if (hasRepeatingDigits(matrix[i + j][j])) {
+				std::cout << matrix[i + j][j] << " ";
+			}
+		}
+		std::cout << "\n";
+	}
+
+	for (int j = 1; j < cols; j++) {
+		for (int i = 0; i < rows - j; i++) {
+			if (hasRepeatingDigits(matrix[i][i + j])) {
+				std::cout << matrix[i][i + j] << " ";
+			}
+		}
+		std::cout << "\n";
+	}
+
+	
 
 }
