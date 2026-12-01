@@ -36,5 +36,8 @@
     <ClCompile Include="week8.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="week8_kontrolno.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

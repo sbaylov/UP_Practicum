@@ -140,6 +140,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="IntroToProgram_Sem_03.cpp" />
+    <ClCompile Include="week8_kontrolno.cpp" />
     <ClCompile Include="Week4Practicum.cpp" />
     <ClCompile Include="Week5Eli.cpp" />
     <ClCompile Include="Week5Practicum.cpp" />
